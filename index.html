@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>GruzSerp — Грузчики и разнорабочие</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #0b1a2f;
+            --gold: #e8b931;
+            --gold-light: #f5cf4e;
+            --bg-light: #f8f6f2;
+            --bg-card: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #555555;
+            --text-light: #888888;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-hover: 0 8px 35px rgba(0,0,0,0.10);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА С БУРГЕР-МЕНЮ ===== */
+        .header {
+            background: rgba(11, 26, 47, 0.97);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 12px 0;
+            border-bottom: 3px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 22px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 20px rgba(232, 185, 49, 0.35);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .logo-icon:hover {
+            transform: scale(1.06) rotate(-5deg);
+        }
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 60%, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo-text span {
+            font-size: 10px;
+            font-weight: 400;
+            opacity: 0.7;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            -webkit-text-fill-color: rgba(255,255,255,0.7);
+        }
+
+        .burger-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(232,185,49,0.15);
+            transition: var(--transition);
+            z-index: 1001;
+            position: relative;
+        }
+        .burger-btn:hover {
+            background: rgba(232,185,49,0.15);
+        }
+        .burger-btn span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: #fff;
+            border-radius: 4px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .burger-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .burger-btn.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .burger-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(11, 26, 47, 0.98);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(232,185,49,0.15);
+            width: 100%;
+            animation: slideDown 0.3s ease;
+        }
+        .mobile-menu.open {
+            display: flex;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .mobile-menu .cities-mobile {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .mobile-menu .cities-mobile span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.05);
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(232,185,49,0.08);
+        }
+        .mobile-menu .contacts-mobile {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .mobile-menu .contacts-mobile a {
+            color: #fff;
+            text-decoration: none;
+            background: rgba(255,255,255,0.06);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid rgba(232,185,49,0.10);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mobile-menu .contacts-mobile a:hover {
+            background: rgba(232,185,49,0.15);
+            color: var(--gold);
+        }
+
+        .cities-desktop {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.06);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(232, 185, 49, 0.12);
+        }
+        .cities-desktop span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
+        .contacts-desktop {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .contact-badge {
+            background: rgba(255,255,255,0.08);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid rgba(232, 185, 49, 0.10);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        .contact-badge:hover {
+            background: rgba(232, 185, 49, 0.18);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .contact-badge a {
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .contact-badge a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            background: linear-gradient(135deg, #0b1a2f 0%, #1a2f4a 60%, #0b1a2f 100%);
+            color: #fff;
+            padding: 50px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(232,185,49,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(232,185,49,0.04) 0%, transparent 60%);
+            z-index: 1;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h2 {
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 50%, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero .sub {
+            font-size: clamp(14px, 2vw, 22px);
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .hero .tagline {
+            font-size: clamp(13px, 1.5vw, 17px);
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(232, 185, 49, 0.12);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            max-width: 900px;
+            margin: 0 auto 20px;
+        }
+        .hero-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 12px 8px;
+            font-weight: 600;
+            font-size: clamp(12px, 1.2vw, 15px);
+            border: 1px solid rgba(232, 185, 49, 0.08);
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+        .hero-item:hover {
+            background: rgba(232, 185, 49, 0.10);
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+        .btn-contact {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--primary);
+            font-weight: 700;
+            font-size: clamp(15px, 1.6vw, 19px);
+            padding: 14px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            margin-top: 5px;
+            box-shadow: 0 8px 30px rgba(232, 185, 49, 0.35);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .btn-contact:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 45px rgba(232, 185, 49, 0.5);
+        }
+
+        /* ===== ИНФОРМАЦИЯ О НАС ===== */
+        .about-section {
+            background: var(--bg-light);
+            padding: 50px 0 40px;
+        }
+        .about-section .section-title {
+            font-size: clamp(22px, 2.8vw, 32px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary);
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .about-section .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto 30px;
+        }
+        .about-item {
+            background: var(--bg-card);
+            padding: 20px 14px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--gold);
+            transition: var(--transition);
+        }
+        .about-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .about-item .emoji {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .about-item .label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .about-item .value {
+            font-size: clamp(17px, 1.8vw, 22px);
+            font-weight: 900;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        /* ===== НАМ ДОВЕРЯЮТ ===== */
+        .trust-section {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .trust-section .trust-title {
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 18px;
+            color: var(--primary);
+        }
+        .trust-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px 25px;
+            background: var(--bg-card);
+            padding: 20px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .trust-grid:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+        .trust-item:hover {
+            transform: scale(1.05);
+        }
+        .trust-item .logo-placeholder {
+            width: clamp(55px, 7vw, 80px);
+            height: clamp(40px, 5vw, 55px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: clamp(9px, 1vw, 12px);
+            text-align: center;
+            color: var(--primary);
+            background: linear-gradient(135deg, var(--bg-light), #f0ede8);
+            border-radius: 10px;
+            padding: 6px;
+            border: 1px solid #e8e3dc;
+            transition: var(--transition);
+        }
+        .trust-item .logo-placeholder:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 20px rgba(232,185,49,0.12);
+            background: #fff;
+        }
+        .trust-item .logo-name {
+            font-size: clamp(9px, 0.9vw, 11px);
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        /* ===== ПРАЙС ===== */
+        .price-section {
+            background: var(--bg-card);
+            padding: 50px 0;
+        }
+        .price-section h3 {
+            font-size: clamp(22px, 2.8vw, 32px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 6px;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .price-section .price-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 28px;
+            font-size: clamp(13px, 1.2vw, 16px);
+        }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .price-card {
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            padding: 22px 14px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--gold);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(232,185,49,0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: 0.6s ease;
+        }
+        .price-card:hover::before {
+            transform: scale(1.8);
+        }
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .price-card h4 {
+            font-size: clamp(14px, 1.3vw, 17px);
+            font-weight: 700;
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
+        }
+        .price-card .price {
+            font-size: clamp(22px, 2.2vw, 28px);
+            font-weight: 900;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+        .price-card .price small {
+            font-size: clamp(12px, 1vw, 15px);
+            font-weight: 400;
+            color: var(--text-light);
+        }
+        .price-card .price-note {
+            font-size: clamp(10px, 0.9vw, 12px);
+            color: var(--text-light);
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== КАЛЬКУЛЯТОР ===== */
+        .calc-section {
+            background: linear-gradient(135deg, var(--bg-light) 0%, #f0ede8 100%);
+            padding: 50px 0;
+        }
+        .calc-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 32px 28px;
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(11, 26, 47, 0.04);
+            transition: var(--transition);
+        }
+        .calc-wrapper:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .calc-wrapper h3 {
+            font-size: clamp(22px, 2.8vw, 30px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+        .calc-wrapper .subtext {
+            text-align: center;
+            margin-bottom: 24px;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: clamp(13px, 1.2vw, 15px);
+        }
+        .calc-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 18px;
+        }
+        .calc-row label {
+            font-weight: 600;
+            font-size: clamp(13px, 1.1vw, 15px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #333;
+        }
+        .calc-row label span {
+            font-weight: 400;
+            font-size: clamp(11px, 0.9vw, 13px);
+            color: var(--text-light);
+            background: var(--bg-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .calc-row input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            border-radius: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            outline: none;
+        }
+        .calc-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(232,185,49,0.35);
+            transition: var(--transition);
+        }
+        .calc-row input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            box-shadow: 0 4px 25px rgba(232,185,49,0.5);
+        }
+        .calc-row select {
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 2px solid #eee;
+            font-size: clamp(13px, 1.1vw, 15px);
+            font-weight: 500;
+            background: #faf8f5;
+            transition: var(--transition);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .calc-row select:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(232,185,49,0.10);
+        }
+        .calc-result {
+            background: linear-gradient(135deg, var(--primary), #1a2f4a);
+            color: #fff;
+            padding: 20px 18px;
+            border-radius: var(--radius);
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 8px 30px rgba(11, 26, 47, 0.2);
+        }
+        .calc-result .total-label {
+            font-weight: 500;
+            font-size: clamp(15px, 1.3vw, 18px);
+            opacity: 0.8;
+        }
+        .calc-result .total-price {
+            font-size: clamp(30px, 3.5vw, 40px);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .calc-result .total-price small {
+            font-size: clamp(14px, 1.2vw, 18px);
+            font-weight: 400;
+            -webkit-text-fill-color: rgba(255,255,255,0.4);
+        }
+        .calc-note {
+            font-size: clamp(11px, 0.9vw, 13px);
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 14px;
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews-section {
+            background: var(--bg-light);
+            padding: 50px 0;
+        }
+        .reviews-section .section-title {
+            font-size: clamp(22px, 2.8vw, 32px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .reviews-section .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .review-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px 22px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--gold);
+            transition: var(--transition);
+        }
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .review-card .review-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .review-card .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .review-card .review-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--primary);
+        }
+        .review-card .review-date {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .review-card .review-stars {
+            color: var(--gold);
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+        .review-card .review-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-top: 8px;
+        }
+        .review-card .review-service {
+            display: inline-block;
+            background: rgba(232,185,49,0.10);
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gold);
+            margin-top: 8px;
+        }
+
+        /* ===== КАРТА ===== */
+        .map-section {
+            background: var(--bg-card);
+            padding: 50px 0;
+        }
+        .map-section .section-title {
+            font-size: clamp(22px, 2.8vw, 32px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .map-section .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .map-section .map-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: clamp(13px, 1.2vw, 16px);
+        }
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(11, 26, 47, 0.06);
+            position: relative;
+            padding-bottom: 45%;
+            height: 0;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .map-cities-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 20px;
+            margin-top: 20px;
+        }
+        .map-cities-list span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: clamp(13px, 1.1vw, 15px);
+            color: var(--text-gray);
+            padding: 6px 16px;
+            background: var(--bg-light);
+            border-radius: 30px;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+        .map-cities-list span:hover {
+            border-color: var(--gold);
+            color: var(--primary);
+            background: #fff;
+        }
+
+        /* ===== СТАТЬИ ===== */
+        .articles-section {
+            background: var(--bg-light);
+            padding: 50px 0;
+        }
+        .articles-section .section-title {
+            font-size: clamp(22px, 2.8vw, 32px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .articles-section .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .article-card {
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 26px 22px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--gold);
+            transition: var(--transition);
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .article-card .article-number {
+            font-size: clamp(11px, 0.9vw, 13px);
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .article-card h4 {
+            font-size: clamp(17px, 1.8vw, 21px);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .article-card p {
+            font-size: clamp(13px, 1.1vw, 15px);
+            line-height: 1.8;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+        }
+        .article-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .article-card ul li {
+            font-size: clamp(13px, 1.1vw, 15px);
+            line-height: 1.8;
+            color: var(--text-gray);
+            padding-left: 22px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+        .article-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .article-card .highlight-text {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .article-card .gold-text {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .article-card .about-us-list {
+            list-style: none;
+            padding: 0;
+        }
+        .article-card .about-us-list li {
+            font-size: clamp(13px, 1.1vw, 15px);
+            line-height: 1.8;
+            color: var(--text-gray);
+            padding-left: 26px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+        .article-card .about-us-list li::before {
+            content: '⭐';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* ===== ПЛАВАЮЩАЯ КНОПКА WHATSAPP ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            box-shadow: 0 4px 25px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 32px;
+            color: #fff;
+            animation: pulse-wa 2s infinite;
+        }
+        .whatsapp-float a:hover {
+            transform: scale(1.10);
+            box-shadow: 0 8px 40px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-float .wa-label {
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+        @keyframes pulse-wa {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background: var(--primary);
+            color: #ccc;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 4px solid var(--gold);
+        }
+        .footer .city-tag {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .footer .city-tag span {
+            background: rgba(232,185,49,0.08);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: clamp(11px, 0.9vw, 13px);
+            border: 1px solid rgba(232,185,49,0.06);
+            transition: var(--transition);
+        }
+        .footer .city-tag span:hover {
+            background: rgba(232,185,49,0.16);
+            border-color: var(--gold);
+        }
+        .footer .footer-contacts {
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .footer .footer-contacts a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(13px, 1.1vw, 15px);
+            background: rgba(232,185,49,0.06);
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(232,185,49,0.08);
+            transition: var(--transition);
+        }
+        .footer .footer-contacts a:hover {
+            background: rgba(232,185,49,0.16);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .footer .brand {
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 4px;
+            font-size: clamp(15px, 1.3vw, 18px);
+            letter-spacing: 1px;
+        }
+        .footer small {
+            opacity: 0.4;
+            font-size: clamp(10px, 0.8vw, 12px);
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .cities-desktop { display: none; }
+            .contacts-desktop { display: none; }
+            .burger-btn { display: flex; }
+            .header-content { flex-wrap: nowrap; gap: 8px; }
+            .hero { padding: 35px 0 30px; min-height: auto; }
+            .hero-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .hero-item { padding: 10px 6px; font-size: 12px; border-radius: 10px; }
+            .about-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .about-item { padding: 16px 12px; }
+            .about-item .emoji { font-size: 28px; }
+            .about-item .value { font-size: 16px; }
+            .price-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .price-card { padding: 18px 12px; }
+            .price-card h4 { font-size: 13px; }
+            .price-card .price { font-size: 20px; }
+            .calc-wrapper { padding: 22px 16px; border-radius: 20px; }
+            .calc-result { flex-direction: column; text-align: center; }
+            .calc-result .total-price { font-size: 30px; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; gap: 16px; }
+            .article-card { padding: 20px 16px; }
+            .map-container { padding-bottom: 60%; }
+            .whatsapp-float { bottom: 20px; right: 20px; }
+            .whatsapp-float a { width: 52px; height: 52px; font-size: 28px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 12px; }
+            .logo-icon { width: 40px; height: 40px; font-size: 18px; }
+            .logo-text h1 { font-size: 16px; }
+            .logo-text span { font-size: 9px; }
+            .hero h2 { font-size: 24px; letter-spacing: 1px; }
+            .hero .sub { font-size: 13px; letter-spacing: 2px; }
+            .hero-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+            .hero-item { font-size: 11px; padding: 8px 4px; }
+            .btn-contact { font-size: 14px; padding: 12px 28px; }
+            .about-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .about-item { padding: 12px 8px; }
+            .about-item .emoji { font-size: 24px; }
+            .about-item .value { font-size: 14px; }
+            .price-grid { grid-template-columns: 1fr; gap: 10px; }
+            .price-card { padding: 16px 12px; }
+            .calc-wrapper { padding: 18px 12px; }
+            .calc-row { margin-bottom: 12px; }
+            .calc-row label { font-size: 12px; }
+            .calc-result .total-price { font-size: 26px; }
+            .map-container { padding-bottom: 70%; }
+            .review-card { padding: 18px 16px; }
+            .review-card .review-avatar { width: 40px; height: 40px; font-size: 18px; }
+            .article-card h4 { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header class="header">
+    <div class="container header-content">
+        <div class="logo-block">
+            <div class="logo-icon">GS</div>
+            <div class="logo-text">
+                <h1>GruzSerp</h1>
+                <span>грузчики · разнорабочие</span>
+            </div>
+        </div>
+        <div class="cities-desktop">
+            <span><i>📍</i> Серпухов</span>
+            <span><i>📍</i> Протвино</span>
+            <span><i>📍</i> Пущино</span>
+            <span><i>📍</i> Таруса</span>
+            <span><i>📍</i> Москва</span>
+            <span><i>📍</i> Чехов</span>
+        </div>
+        <div class="contacts-desktop">
+            <div class="contact-badge">📞 <a href="tel:+79266668661">8 926 666-86-61</a></div>
+            <div class="contact-badge">💬 <a href="https://t.me/+79266668661" target="_blank">Telegram</a></div>
+            <div class="contact-badge">📲 <a href="https://wa.me/79266668661" target="_blank">WhatsApp</a></div>
+        </div>
+        <div class="burger-btn" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="cities-mobile">
+            <span><i>📍</i> Серпухов</span>
+            <span><i>📍</i> Протвино</span>
+            <span><i>📍</i> Пущино</span>
+            <span><i>📍</i> Таруса</span>
+            <span><i>📍</i> Москва</span>
+            <span><i>📍</i> Чехов</span>
+        </div>
+        <div class="contacts-mobile">
+            <a href="tel:+79266668661">📞 8 926 666-86-61</a>
+            <a href="https://t.me/+79266668661" target="_blank">💬 Telegram</a>
+            <a href="https://wa.me/79266668661" target="_blank">📲 WhatsApp</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== ГЕРОЙ ===== -->
+<section class="hero">
+    <div class="container">
+        <h2>ГРУЗЧИКИ РАЗНОРАБОЧИЕ</h2>
+        <div class="sub">СИЛА В ДЕЛЕ – РЕЗУЛЬТАТ В СРОК</div>
+        <div class="hero-grid">
+            <div class="hero-item">🚛 Переезды любой сложности</div>
+            <div class="hero-item">📦 Погрузка и разгрузка</div>
+            <div class="hero-item">🧱 Подъём стройматериалов</div>
+            <div class="hero-item">🔨 Демонтаж и вывоз мусора</div>
+            <div class="hero-item">👷 Разнорабочие для объектов</div>
+            <div class="hero-item">🚐 Аренда транспорта</div>
+        </div>
+        <div class="tagline">⭐ ЧЕСТНЫЕ ЦЕНЫ · БЕЗ ПЕРЕПЛАТ · 24/7 ⭐</div>
+        <a href="tel:+79266668661" class="btn-contact">📞 ПОЗВОНИТЕ НАМ</a>
+    </div>
+</section>
+
+<!-- ===== ИНФОРМАЦИЯ О НАС ===== -->
+<section class="about-section">
+    <div class="container">
+        <div class="section-title">📋 ИНФОРМАЦИЯ О НАС</div>
+        <div class="about-grid">
+            <div class="about-item"><span class="emoji">👨‍💼</span><div class="label">Прораб</div><div class="value">Сморчков Дмитрий</div></div>
+            <div class="about-item"><span class="emoji">👷‍♂️</span><div class="label">Штат</div><div class="value">500+ человек</div></div>
+            <div class="about-item"><span class="emoji">🆙</span><div class="label">Опыт</div><div class="value">5+ лет на рынке</div></div>
+            <div class="about-item"><span class="emoji">🔥</span><div class="label">Довольных клиентов</div><div class="value">1000+</div></div>
+            <div class="about-item"><span class="emoji">🏆</span><div class="label">Объектов выполнено</div><div class="value">2500+</div></div>
+            <div class="about-item"><span class="emoji">⭐</span><div class="label">Средний рейтинг</div><div class="value">4.9 / 5.0</div></div>
+        </div>
+        <div class="trust-section">
+            <div class="trust-title">🏆 НАМ ДОВЕРЯЮТ</div>
+            <div class="trust-grid">
+                <div class="trust-item"><div class="logo-placeholder">🛒 Дикси</div><span class="logo-name">Дикси</span></div>
+                <div class="trust-item"><div class="logo-placeholder">🛒 Перекрёсток</div><span class="logo-name">Перекрёсток</span></div>
+                <div class="trust-item"><div class="logo-placeholder">🛒 ВкусВилл</div><span class="logo-name">ВкусВилл</span></div>
+                <div class="trust-item"><div class="logo-placeholder">🛒 Пятёрочка</div><span class="logo-name">Пятёрочка</span></div>
+                <div class="trust-item"><div class="logo-placeholder">⚔️ Минобороны</div><span class="logo-name">Минобороны РФ</span></div>
+                <div class="trust-item"><div class="logo-placeholder">🚒 МЧС России</div><span class="logo-name">МЧС России</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ПРАЙС ===== -->
+<section class="price-section">
+    <div class="container">
+        <h3>💰 ПРАЙС НА УСЛУГИ</h3>
+        <p class="price-subtitle">Прозрачные цены без скрытых комиссий</p>
+        <div class="price-grid">
+            <div class="price-card"><h4>🚚 Грузчики</h4><div class="price">от 650 <small>₽/час</small></div><div class="price-note">Минимальный заказ 4 часа</div></div>
+            <div class="price-card"><h4>🛠 Разнорабочие</h4><div class="price">от 650 <small>₽/час</small></div><div class="price-note">Любые виды работ</div></div>
+            <div class="price-card"><h4>🚐 Простой газели</h4><div class="price">500 <small>₽/час</small></div><div class="price-note">Ожидание на объекте</div></div>
+            <div class="price-card"><h4>🏠 Квартирные переезды</h4><div class="price">от 7 000 <small>₽</small></div><div class="price-note">Включая упаковку</div></div>
+            <div class="price-card"><h4>🚐 Аренда газели</h4><div class="price">95 <small>₽/км</small></div><div class="price-note">С водителем, до 200 км</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== КАЛЬКУЛЯТОР ===== -->
+<section class="calc-section">
+    <div class="container">
+        <div class="calc-wrapper">
+            <h3>🧮 КАЛЬКУЛЯТОР СТОИМОСТИ</h3>
+            <div class="subtext">Рассчитайте примерную цену ваших работ</div>
+            <div class="calc-row">
+                <label>Тип услуги</label>
+                <select id="serviceType">
+                    <option value="loader">🚚 Грузчики (650 ₽/час)</option>
+                    <option value="handyman">🛠 Разнорабочие (650 ₽/час)</option>
+                    <option value="gazelleIdle">🚐 Простой газели (500 ₽/час)</option>
+                    <option value="moving">🏠 Квартирный переезд (от 7000 ₽)</option>
+                    <option value="gazelleRent">🚐 Аренда газели (95 ₽/км)</option>
+                </select>
+            </div>
+            <div class="calc-row" id="workersRow">
+                <label>Количество работников <span id="workersDisplay">1</span></label>
+                <input type="range" id="workersRange" min="1" max="35" value="1" step="1">
+            </div>
+            <div class="calc-row" id="hoursRow">
+                <label>Количество часов <span id="hoursDisplay">4</span></label>
+                <input type="range" id="hoursRange" min="4" max="12" value="4" step="1">
+            </div>
+            <div class="calc-row" id="idleHoursRow" style="display:none;">
+                <label>Часы простоя газели <span id="idleHoursDisplay">0</span></label>
+                <input type="range" id="idleHoursRange" min="0" max="8" value="0" step="1">
+            </div>
+            <div class="calc-row" id="kmRow" style="display:none;">
+                <label>Километраж <span id="kmDisplay">10</span></label>
+                <input type="range" id="kmRange" min="1" max="200" value="10" step="1">
+            </div>
+            <div class="calc-row">
+                <label>Дополнительно</label>
+                <select id="extraSelect">
+                    <option value="1">📋 Стандарт</option>
+                    <option value="1.15">⚡ Срочный выезд (+15%)</option>
+                    <option value="0.9">📅 Долгосрочный заказ (-10%)</option>
+                </select>
+            </div>
+            <div class="calc-result">
+                <span class="total-label">💰 ИТОГО:</span>
+                <span class="total-price" id="totalPrice">2 600 <small>₽</small></span>
+            </div>
+            <div class="calc-note">* Минимальный заказ — 4 часа. Точную цену уточняйте по телефону.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section class="reviews-section">
+    <div class="container">
+        <div class="section-title">💬 ОТЗЫВЫ НАШИХ КЛИЕНТОВ</div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header"><div class="review-avatar">А</div><div><div class="review-name">Алексей Смирнов</div><div class="review-date">15 июня 2026</div></div></div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Заказывал переезд квартиры в Серпухове. Ребята приехали вовремя, всё аккуратно упаковали, вынесли и загрузили. Работали быстро и слаженно. Очень доволен!</div>
+                <span class="review-service">🏠 Квартирный переезд</span>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="review-avatar">Е</div><div><div class="review-name">Екатерина Морозова</div><div class="review-date">2 мая 2026</div></div></div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Заказывала грузчиков для разгрузки стройматериалов в Протвино. Всё сделали быстро, материал не повредили. Цена приятно удивила — без переплат, как и обещали.</div>
+                <span class="review-service">🧱 Разгрузка стройматериалов</span>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="review-avatar">Д</div><div><div class="review-name">Дмитрий Волков</div><div class="review-date">20 апреля 2026</div></div></div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Обращался за демонтажем и вывозом мусора в Москве. Бригада приехала с инструментом, всё быстро разобрали и вывезли. Отдельное спасибо за чистоту после работ!</div>
+                <span class="review-service">🔨 Демонтаж и вывоз мусора</span>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="review-avatar">О</div><div><div class="review-name">Ольга Новикова</div><div class="review-date">5 марта 2026</div></div></div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Переезжала из Пущино в Чехов. Заказала полный комплекс: упаковка, вынос, погрузка и разгрузка. Всё сделали на отлично, вещи целы. Буду рекомендовать друзьям!</div>
+                <span class="review-service">🚛 Полный переезд</span>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="review-avatar">И</div><div><div class="review-name">Игорь Петров</div><div class="review-date">18 февраля 2026</div></div></div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Заказывал грузчиков для склада в Тарусе. Нужно было переставить тяжелые стеллажи. Ребята справились за 3 часа вместо планируемых 5. Очень профессионально!</div>
+                <span class="review-service">📦 Складские работы</span>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><div class="review-avatar">М</div><div><div class="review-name">Мария Соколова</div><div class="review-date">1 февраля 2026</div></div></div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Отличная команда! Помогли с вывозом мусора после ремонта. Приехали с газелью, всё быстро загрузили и вывезли. Цена фиксированная, без сюрпризов.</div>
+                <span class="review-service">♻️ Вывоз мусора</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== КАРТА ===== -->
+<section class="map-section">
+    <div class="container">
+        <div class="section-title">📍 МЫ РАБОТАЕМ В ГОРОДАХ</div>
+        <p class="map-subtitle">Обслуживаем Серпухов, Протвино, Пущино, Тарусу, Москву и Чехов</p>
+        <div class="map-container">
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A0ef9a5e28226a620973ee5d5902c6ef054ce77e07ad01c4b2a3b8aee69b8f8a9&amp;source=constructor" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="map-cities-list">
+            <span><i>📍</i> Серпухов</span>
+            <span><i>📍</i> Протвино</span>
+            <span><i>📍</i> Пущино</span>
+            <span><i>📍</i> Таруса</span>
+            <span><i>📍</i> Москва</span>
+            <span><i>📍</i> Чехов</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== СТАТЬИ ===== -->
+<section class="articles-section">
+    <div class="container">
+        <div class="section-title">📚 ПОЛЕЗНЫЕ СТАТЬИ</div>
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-number">Статья №1</div>
+                <h4>Кому и зачем нужен аутсорсинг грузчиков</h4>
+                <p>Аутсорсинг грузчиков — это реальная необходимость для многих бизнесов и частных лиц. Если вы:</p>
+                <ul>
+                    <li><span class="highlight-text">Управляете складом или производством</span> — регулярные погрузочно-разгрузочные работы требуют постоянного персонала.</li>
+                    <li><span class="highlight-text">Занимаетесь строительством или ремонтом</span> — вам нужны рабочие руки на конкретный объём задач.</li>
+                    <li><span class="highlight-text">Планируете переезд</span> — когда нужна профессиональная команда на один день.</li>
+                    <li><span class="highlight-text">Работаете с сезонными нагрузками</span> — легко масштабировать персонал.</li>
+                </ul>
+                <p style="margin-top:12px;">Аутсорсинг позволяет <span class="gold-text">платить только за фактически отработанное время</span>.</p>
+            </div>
+            <div class="article-card">
+                <div class="article-number">Статья №2</div>
+                <h4>Преимущества услуг грузчиков на аутсорсинге</h4>
+                <p>Услуги грузчиков на аутсорсинге дают клиентам три ключевых преимущества:</p>
+                <ul>
+                    <li><span class="highlight-text">✅ Простота</span> — вы звоните, описываете задачу, и мы предоставляем нужное количество рабочих.</li>
+                    <li><span class="highlight-text">✅ Экономия</span> — вы платите только за отработанные часы. Аутсорсинг обходится на <span class="gold-text">30-40% дешевле</span>.</li>
+                    <li><span class="highlight-text">✅ Контроль</span> — вы сами определяете объём и график работ.</li>
+                </ul>
+                <p style="margin-top:12px;">Дополнительный бонус — <span class="gold-text">гибкость</span>: от двух грузчиков до целой бригады.</p>
+            </div>
+            <div class="article-card">
+                <div class="article-number">Статья №3</div>
+                <h4>Почему выбирают именно нас</h4>
+                <p><span class="gold-text">GruzSerp</span> — команда профессионалов с 5-летним опытом. Нас выбирают:</p>
+                <ul class="about-us-list">
+                    <li><span class="highlight-text">Штат 500+ человек</span> — закрываем задачи любого масштаба.</li>
+                    <li><span class="highlight-text">Опыт и надёжность</span> — работаем без выходных, сотрудники проверенные.</li>
+                    <li><span class="highlight-text">Прозрачные цены</span> — никаких скрытых платежей.</li>
+                    <li><span class="highlight-text">География</span> — Серпухов, Протвино, Пущино, Таруса, Москва, Чехов.</li>
+                    <li><span class="highlight-text">Доверие гигантов</span> — Дикси, Перекрёсток, ВкусВилл, Пятёрочка, Минобороны РФ, МЧС России.</li>
+                </ul>
+                <p style="margin-top:12px; font-weight:700; color:var(--primary);">Выбирая нас, вы выбираете <span class="gold-text">профессионализм и спокойствие</span>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ФУТЕР ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="city-tag">
+            <span>📍 Серпухов</span>
+            <span>📍 Протвино</span>
+            <span>📍 Пущино</span>
+            <span>📍 Таруса</span>
+            <span>📍 Москва</span>
+            <span>📍 Чехов</span>
+        </div>
+        <div class="footer-contacts">
+            <a href="tel:+79266668661">📞 8 926 666-86-61</a>
+            <a href="https://t.me/+79266668661" target="_blank">✈️ Telegram</a>
+            <a href="https://wa.me/79266668661" target="_blank">📲 WhatsApp</a>
+        </div>
+        <div class="brand">GruzSerp — надёжные руки для тяжёлой работы</div>
+        <small>© 2026 · Работаем без выходных · Честные цены</small>
+    </div>
+</footer>
+
+<!-- ===== ПЛАВАЮЩАЯ КНОПКА WHATSAPP ===== -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/79266668661" target="_blank">💬</a>
+    <span class="wa-label">WhatsApp</span>
+</div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script>
+    // Бургер-меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burgerBtn.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-menu a, .mobile-menu span').forEach(el => {
+        el.addEventListener('click', function() {
+            burgerBtn.classList.remove('active');
+            mobileMenu.classList.remove('open');
+        });
+    });
+
+    // Калькулятор
+    (function() {
+        const serviceSelect = document.getElementById('serviceType');
+        const workersRange = document.getElementById('workersRange');
+        const workersDisplay = document.getElementById('workersDisplay');
+        const hoursRange = document.getElementById('hoursRange');
+        const hoursDisplay = document.getElementById('hoursDisplay');
+        const idleHoursRange = document.getElementById('idleHoursRange');
+        const idleHoursDisplay = document.getElementById('idleHoursDisplay');
+        const idleHoursRow = document.getElementById('idleHoursRow');
+        const kmRange = document.getElementById('kmRange');
+        const kmDisplay = document.getElementById('kmDisplay');
+        const kmRow = document.getElementById('kmRow');
+        const workersRow = document.getElementById('workersRow');
+        const hoursRow = document.getElementById('hoursRow');
+        const extraSelect = document.getElementById('extraSelect');
+        const totalPriceSpan = document.getElementById('totalPrice');
+
+        function calculate() {
+            const service = serviceSelect.value;
+            const workers = parseInt(workersRange.value) || 1;
+            const hours = parseFloat(hoursRange.value) || 4;
+            const idleHours = parseFloat(idleHoursRange.value) || 0;
+            const km = parseInt(kmRange.value) || 10;
+            const extra = parseFloat(extraSelect.value) || 1;
+            let total = 0;
+            switch(service) {
+                case 'loader': total = Math.round(650 * hours * workers * extra); break;
+                case 'handyman': total = Math.round(650 * hours * workers * extra); break;
+                case 'gazelleIdle': total = Math.round(500 * hours * extra); break;
+                case 'moving': total = Math.round(7000 * extra); break;
+                case 'gazelleRent': total = Math.round((95 * km + 500 * idleHours) * extra); break;
+                default: total = 0;
+            }
+            totalPriceSpan.innerHTML = total.toLocaleString('ru-RU') + ' <small>₽</small>';
+        }
+
+        function updateVisibility() {
+            const service = serviceSelect.value;
+            const isHourly = (service === 'loader' || service === 'handyman' || service === 'gazelleIdle');
+            const isGazelleRent = (service === 'gazelleRent');
+            const showWorkers = (service === 'loader' || service === 'handyman');
+            workersRow.style.display = showWorkers ? 'flex' : 'none';
+            hoursRow.style.display = isHourly ? 'flex' : 'none';
+            if (isGazelleRent) {
+                kmRow.style.display = 'flex';
+                idleHoursRow.style.display = 'flex';
+            } else {
+                kmRow.style.display = 'none';
+                idleHoursRow.style.display = 'none';
+            }
+        }
+
+        workersRange.addEventListener('input', function() { workersDisplay.textContent = this.value; calculate(); });
+        hoursRange.addEventListener('input', function() { hoursDisplay.textContent = this.value; calculate(); });
+        idleHoursRange.addEventListener('input', function() { idleHoursDisplay.textContent = this.value; calculate(); });
+        kmRange.addEventListener('input', function() { kmDisplay.textContent = this.value; calculate(); });
+        serviceSelect.addEventListener('change', function() { updateVisibility(); calculate(); });
+        extraSelect.addEventListener('change', calculate);
+
+        workersDisplay.textContent = workersRange.value;
+        hoursDisplay.textContent = hoursRange.value;
+        idleHoursDisplay.textContent = idleHoursRange.value;
+        kmDisplay.textContent = kmRange.value;
+        updateVisibility();
+        calculate();
+    })();
+</script>
+
+</body>
+</html>
